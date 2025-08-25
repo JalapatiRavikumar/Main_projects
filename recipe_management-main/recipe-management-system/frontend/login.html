@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FlavorFind</title>
+    <!-- Re-using the main stylesheet for consistency -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Adding a specific stylesheet for the login page -->
+    <link rel="stylesheet" href="css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card card">
+            <h2 class="section-title">Login or Register</h2>
+            <p class="login-subtitle">Enter your email to continue to FlavorFind</p>
+            <form id="login-form" class="form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Continue</button>
+            </form>
+            <p id="login-error" class="login-error hidden">Login failed. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- Scripts needed for the login page -->
+    <script src="./js/api.js"></script>
+    <script src="./js/login.js"></script>
+</body>
+</html>
+

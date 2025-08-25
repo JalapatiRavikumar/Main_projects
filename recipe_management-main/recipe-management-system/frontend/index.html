@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="#" class="header__logo">FlavorFind</a>
+            <nav class="header__nav">
+                <a href="#recipes" class="nav-link">Recipes</a>
+                <a href="#custom-recipes-section" id="custom-recipes-nav-link" class="nav-link">My Custom Recipes</a>
+                <div id="user-nav-links" class="hidden">
+                    <a href="#recommendations" id="recommendations-nav-link" class="nav-link">For You</a>
+                    <a href="#favorites" id="favorites-nav-link" class="nav-link">My Favorites</a>
+                    <a href="#profile" id="profile-nav-link" class="nav-link">Profile</a>
+                </div>
+                <div id="auth-container"></div>
+            </nav>
+            <button id="mobile-menu-button" class="header__mobile-menu-btn">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="header__mobile-nav hidden">
+            <a href="#recipes" class="nav-link">Recipes</a>
+            <div id="mobile-user-nav-links" class="hidden">
+                <a href="#recommendations" id="mobile-recommendations-nav-link" class="nav-link">For You</a>
+                <a href="#favorites" id="mobile-favorites-nav-link" class="nav-link">My Favorites</a>
+                <a href="#profile" id="mobile-profile-nav-link" class="nav-link">Profile</a>
+            </div>
+            <div id="mobile-auth-container"></div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section id="recommendations" class="card hidden">
+            <h2 class="section-title">Recommended For You</h2>
+            <div id="recommendation-list" class="recipe-grid"></div>
+            <p id="no-recommendations" class="hidden">Update your profile to get personalized recommendations!</p>
+        </section>
+        <section id="favorites" class="card hidden">
+            <h2 class="section-title">My Favorite Recipes</h2>
+            <div id="favorite-recipe-list" class="recipe-grid"></div>
+            <p id="no-favorites" class="hidden">You haven't added any favorite recipes yet.</p>
+        </section>
+        <section id="profile" class="card hidden">
+            <h2 class="section-title">Your Profile</h2>
+            <div id="user-profile-view">
+                <p><strong>Email:</strong> <span id="user-email-display"></span></p>
+                <p><strong>Skill Level:</strong> <span id="user-skill-display"></span></p>
+                <p><strong>Dietary Preferences:</strong> <span id="user-diet-display"></span></p>
+                <p><strong>Allergies:</strong> <span id="user-allergies-display"></span></p>
+                <p><strong>Favorite Ingredients:</strong> <span id="user-fav-ingredients-display"></span></p>
+                <p><strong>Avoid Ingredients:</strong> <span id="user-avoid-ingredients-display"></span></p>
+                <button id="edit-profile-btn" class="btn btn--secondary">Edit Profile</button>
+            </div>
+            <form id="user-profile-form" class="form hidden">
+                <div class="form-group">
+                    <label for="skill-level">Cooking Skill Level</label>
+                    <select id="skill-level">
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dietary-preferences">Dietary Preferences (comma separated)</label>
+                    <input type="text" id="dietary-preferences" placeholder="e.g., Vegetarian, Vegan">
+                </div>
+                <div class="form-group">
+                    <label for="allergies">Allergies (comma separated)</label>
+                    <input type="text" id="allergies" placeholder="e.g., Peanuts, Shellfish">
+                </div>
+                <div class="form-group">
+                    <label for="fav-ingredients">Favorite Ingredients (comma separated)</label>
+                    <input type="text" id="fav-ingredients" placeholder="e.g., Chicken, Broccoli">
+                </div>
+                <div class="form-group">
+                    <label for="avoid-ingredients">Ingredients to Avoid (comma separated)</label>
+                    <input type="text" id="avoid-ingredients" placeholder="e.g., Tofu, Mushrooms">
+                </div>
+                <button type="submit" class="btn btn--primary">Save Profile</button>
+                <button type="button" id="cancel-edit-btn" class="btn">Cancel</button>
+            </form>
+        </section>
+
+        <section id="search-filter" class="card">
+            <div class="search-grid">
+                <input type="text" id="search-query" placeholder="Search for recipes...">
+                <select id="cuisine-filter">
+                    <option value="">All Cuisines</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Mexican">Mexican</option>
+                    <option value="Chinese">Chinese</option>
+                    <option value="Indian">Indian</option>
+                </select>
+                <select id="meal-type-filter">
+                    <option value="">All Meal Types</option>
+                    <option value="main course">Main Course</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                </select>
+                <button id="search-btn" class="btn btn--primary">Search</button>
+            </div>
+        </section>
+
+        <section id="recipes">
+            <h2 class="section-title">Discover Recipes</h2>
+            <div id="recipe-list" class="recipe-grid"></div>
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Loading recipes...</p>
+            </div>
+            <p id="no-results" class="hidden">No recipes found. Try a different search.</p>
+        </section>
+
+        <section id="custom-recipes-section" class="card hidden">
+            <h2 class="section-title">My Custom Recipes</h2>
+            <form id="custom-recipe-form" class="form" style="margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label for="custom-title">Title</label>
+                    <input type="text" id="custom-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="custom-description">Description</label>
+                    <textarea id="custom-description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="custom-ingredients">Ingredients (comma separated)</label>
+                    <input type="text" id="custom-ingredients" required>
+                </div>
+                <div class="form-group">
+                    <label for="custom-image-url">Image URL</label>
+                    <input type="text" id="custom-image-url">
+                </div>
+                <button type="submit" class="btn btn--primary">Add Recipe</button>
+                <p id="custom-recipe-form-message" style="color: green; display: none; margin-top: 1rem;"></p>
+            </form>
+            <div id="custom-recipe-list" class="recipe-grid"></div>
+            <p id="no-custom-recipes" class="hidden">No custom recipes found. Add some in your database!</p>
+        </section>
+    </main>
+
+    <div id="recipe-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="modal-close-btn">&times;</button>
+            <h3 id="modal-recipe-title" class="section-title"></h3>
+            <button class="btn btn--favorite hidden" id="modal-favorite-btn">☆ Add to Favorites</button>
+            <img id="modal-recipe-image" src="" alt="Recipe Image" class="modal-recipe-image">
+            <div class="modal-recipe-info">
+                <p><strong>Ready in:</strong> <span id="modal-recipe-time"></span> minutes</p>
+                <p><strong>Servings:</strong> <span id="modal-recipe-servings"></span></p>
+            </div>
+            <h4>Ingredients:</h4>
+            <ul id="modal-recipe-ingredients"></ul>
+            <h4>Instructions:</h4>
+            <div id="modal-recipe-instructions"></div>
+            <div id="rating-review-section" class="hidden">
+                <h4>Rate this recipe:</h4>
+                <div id="rating-stars" class="rating-stars">
+                    <span data-value="1">☆</span><span data-value="2">☆</span><span data-value="3">☆</span><span data-value="4">☆</span><span data-value="5">☆</span>
+                </div>
+                <h4>Reviews:</h4>
+                <div id="reviews-section"></div>
+                <form id="review-form" class="form">
+                    <textarea id="review-text" placeholder="Write a review..."></textarea>
+                    <button type="submit" class="btn btn--primary">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./js/api.js"></script>
+    <script src="./js/ui.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

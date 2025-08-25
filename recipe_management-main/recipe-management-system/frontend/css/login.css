@@ -1,0 +1,23 @@
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+.login-card {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+.login-subtitle {
+    margin-bottom: 1.5rem;
+    color: #6b7280;
+}
+.btn--full-width {
+    width: 100%;
+}
+.login-error {
+    margin-top: 1rem;
+    color: #ef4444;
+}
